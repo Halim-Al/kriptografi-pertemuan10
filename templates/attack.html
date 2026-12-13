@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RSA Broadcast Attack | EduCrypto</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #172033;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            background: #111827;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .navbar a {
+            color: #d1d5db;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1050px;
+            margin: 40px auto;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #172554, #1d4ed8);
+            color: white;
+            padding: 40px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+        }
+
+        .hero .tag {
+            display: inline-block;
+            background: #ffffff20;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: #dbeafe;
+            max-width: 700px;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 14px;
+            margin-bottom: 22px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 4px 15px #00000008;
+        }
+
+        .section-title {
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        .description {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .input-area {
+            width: 100%;
+            min-height: 120px;
+            padding: 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 15px;
+            resize: vertical;
+        }
+
+        .input-area:focus {
+            outline: 2px solid #93c5fd;
+            border-color: #2563eb;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 13px 22px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        .info-box {
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 15px;
+            border-radius: 6px;
+            color: #1e40af;
+            font-size: 14px;
+            margin-top: 18px;
+        }
+
+        .receiver-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .receiver {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 17px;
+            min-width: 0;
+        }
+
+        .receiver h3 {
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .receiver-label {
+            font-size: 12px;
+            font-weight: bold;
+            color: #64748b;
+            margin: 12px 0 5px;
+        }
+
+        pre {
+            background: #f1f5f9;
+            padding: 12px;
+            border-radius: 7px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            font-size: 12px;
+            color: #334155;
+            max-height: 180px;
+            overflow-y: auto;
+        }
+
+        .step {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .step-number {
+            min-width: 35px;
+            height: 35px;
+            background: #dbeafe;
+            color: #1d4ed8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: bold;
+        }
+
+        .step-content h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .step-content p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .result-box {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            padding: 22px;
+            border-radius: 12px;
+        }
+
+        .result-box h3 {
+            color: #047857;
+            margin-bottom: 10px;
+        }
+
+        .error-box {
+            background: #fef2f2;
+            color: #b91c1c;
+            padding: 15px;
+            border-radius: 9px;
+            margin-bottom: 20px;
+        }
+
+        .formula {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 10px;
+            font-family: monospace;
+            overflow-wrap: anywhere;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        @media (max-width: 700px) {
+            .receiver-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 28px 22px;
+            }
+
+            .hero h1 {
+                font-size: 25px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .container {
+                margin-top: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="brand">EduCrypto</div>
+        <a href="/">RSA Encryption</a>
+    </nav>
+
+    <main class="container">
+
+        <section class="hero">
+            <span class="tag">CRYPTOGRAPHY LEARNING MODULE</span>
+
+            <h1>RSA Broadcast Attack</h1>
+
+            <p>
+                Pelajari bagaimana sebuah pesan yang dienkripsi
+                menggunakan RSA dengan public exponent 3 dapat
+                dipulihkan oleh penyerang dalam kondisi tertentu,
+                tanpa mengetahui private key penerima.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2 class="section-title">Apa yang akan kita pelajari?</h2>
+
+            <p class="description">
+                Dalam demonstrasi ini, kita akan mensimulasikan
+                satu pengirim yang mengirim pesan identik kepada
+                tiga penerima berbeda.
+            </p>
+
+            <div class="info-box">
+                <strong>Konsep utama:</strong>
+                Ketiga penerima menggunakan public key berbeda,
+                tetapi pesan yang dienkripsi sama dan semuanya
+                menggunakan nilai eksponen publik e = 3.
+            </div>
+        </section>
+
+        <section class="card">
+            <h2 class="section-title">1. Masukkan pesan</h2>
+
+            <p class="description">
+                Masukkan teks yang ingin dikirim kepada ketiga penerima.
+                Pesan ini nantinya akan dienkripsi tiga kali.
+            </p>
+
+            <form method="POST">
+                <textarea name="pesan" class="input-area" placeholder="Contoh: Belajar Kriptografi RSA"
+                    required>{{ pesan }}</textarea>
+
+                <button type="submit" class="btn">
+                    Jalankan Simulasi Attack
+                </button>
+            </form>
+
+            <div class="info-box">
+                <strong>Perlu diketahui:</strong>
+                Untuk demonstrasi ini, pesan harus cukup pendek agar
+                kondisi matematis RSA Broadcast Attack terpenuhi.
+            </div>
+        </section>
+
+        {% if error %}
+        <div class="error-box">
+            <strong>Simulasi tidak dapat dijalankan:</strong>
+            {{ error }}
+        </div>
+        {% endif %}
+
+        {% if result %}
+
+        <section class="card">
+            <h2 class="section-title">2. Proses enkripsi</h2>
+
+            <p class="description">
+                Pesan yang sama dienkripsi menggunakan tiga pasangan
+                kunci RSA berbeda. Setiap penerima mempunyai modulus
+                publik masing-masing.
+            </p>
+
+            <div class="receiver-grid">
+                {% for key in result["keys"] %}
+                <div class="receiver">
+
+                    <h3>Penerima {{ loop.index }}</h3>
+
+                    <p class="description">
+                        Public exponent (e)
+                    </p>
+
+                    <strong>{{ key.e }}</strong>
+
+                    <div class="receiver-label">
+                        Modulus publik (n)
+                    </div>
+
+                    <pre>{{ key.n }}</pre>
+
+                    <div class="receiver-label">
+                        Ciphertext (c)
+                    </div>
+
+                    <pre>{{ key.ciphertext }}</pre>
+
+                    <div class="info-box">
+                        Ciphertext adalah hasil enkripsi pesan
+                        yang hanya dapat dibaca kembali melalui
+                        proses dekripsi yang sesuai.
+                    </div>
+
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="info-box">
+                <strong>Mengapa ada tiga penerima?</strong>
+                Karena serangan ini memerlukan tiga ciphertext
+                dari pesan yang sama, dengan tiga modulus berbeda.
+            </div>
+        </section>
+
+        <section class="card">
+            <h2 class="section-title">3. Bagaimana serangan bekerja?</h2>
+
+            <p class="description">
+                Penyerang tidak mengetahui private key penerima.
+                Ia hanya menggunakan ciphertext dan modulus publik
+                yang berhasil dikumpulkan.
+            </p>
+
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Mengumpulkan ciphertext</h3>
+                    <p>
+                        Penyerang mendapatkan tiga ciphertext dan
+                        tiga modulus publik dari penerima.
+                    </p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Chinese Remainder Theorem (CRT)</h3>
+                    <p>
+                        CRT menggabungkan ketiga hasil enkripsi
+                        menjadi satu nilai yang, dalam kondisi
+                        serangan ini, sama dengan pangkat tiga
+                        pesan asli.
+                    </p>
+
+                    <div class="formula">
+                        C = m³
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Menghitung akar pangkat tiga</h3>
+                    <p>
+                        Setelah memperoleh C = m³, penyerang
+                        menghitung akar pangkat tiga untuk
+                        mendapatkan kembali nilai pesan m.
+                    </p>
+
+                    <div class="formula">
+                        m = ∛C
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <strong>Mengapa ini bisa terjadi?</strong>
+                Karena pesan yang sama dienkripsi dengan eksponen
+                kecil e = 3 tanpa padding kriptografi yang aman,
+                sehingga kondisi matematis tertentu memungkinkan
+                pemulihan pesan.
+            </div>
+        </section>
+
+        <section class="card">
+            <h2 class="section-title">4. Hasil serangan</h2>
+
+            <p class="description">
+                Berikut perbandingan pesan sebelum dan sesudah
+                serangan dilakukan.
+            </p>
+
+            <div class="result-box">
+                <h3>
+                    {% if result.success %}
+                    ✓ Serangan berhasil!
+                    {% else %}
+                    ✗ Pesan tidak cocok
+                    {% endif %}
+                </h3>
+
+                <p><strong>Pesan asli:</strong></p>
+                <pre>{{ pesan }}</pre>
+
+                <p style="margin-top: 18px;">
+                    <strong>Pesan hasil pemulihan:</strong>
+                </p>
+                <pre>{{ result.recovered }}</pre>
+
+                <p style="margin-top: 15px;">
+                    {% if result.success %}
+                    Pesan berhasil dipulihkan tanpa menggunakan
+                    private key dari ketiga penerima.
+                    {% else %}
+                    Hasil pemulihan berbeda dari pesan asli.
+                    {% endif %}
+                </p>
+            </div>
+        </section>
+
+        {% endif %}
+
+        <section class="card">
+            <h2 class="section-title">5. Kesimpulan pembelajaran</h2>
+
+            <p class="description">
+                Demonstrasi ini menunjukkan bahwa penggunaan
+                eksponen publik kecil pada RSA tanpa padding aman
+                dapat menimbulkan risiko keamanan dalam kondisi tertentu.
+            </p>
+
+            <div class="info-box">
+                <strong>Catatan keamanan:</strong>
+                RSA modern sebaiknya menggunakan padding OAEP
+                dan konfigurasi kunci yang sesuai standar.
+                RSA textbook seperti demonstrasi ini hanya untuk
+                pembelajaran, bukan untuk melindungi data nyata.
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        EduCrypto · Educational RSA Cryptography Project
+    </footer>
+
+</body>
+
+</html>

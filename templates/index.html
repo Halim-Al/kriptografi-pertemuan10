@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RSA Encryption | EduCrypto</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #172033;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            background: #111827;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .navbar a {
+            color: #d1d5db;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .navbar a:hover {
+            color: white;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1050px;
+            margin: 40px auto;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #172554, #1d4ed8);
+            color: white;
+            padding: 42px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #ffffff20;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: #dbeafe;
+            max-width: 700px;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 14px;
+            margin-bottom: 22px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 4px 15px #00000008;
+        }
+
+        .section-title {
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        .description {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .concept {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 18px;
+        }
+
+        .concept h3 {
+            margin-bottom: 7px;
+            font-size: 16px;
+        }
+
+        .concept p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .input-area {
+            width: 100%;
+            min-height: 120px;
+            padding: 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 15px;
+            resize: vertical;
+        }
+
+        .input-area:focus,
+        select:focus {
+            outline: 2px solid #93c5fd;
+            border-color: #2563eb;
+        }
+
+        select {
+            width: 100%;
+            max-width: 300px;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: white;
+            font-size: 14px;
+        }
+
+        .field-label {
+            display: block;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 9px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 13px 22px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        .info-box {
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 15px;
+            border-radius: 6px;
+            color: #1e40af;
+            font-size: 14px;
+            margin-top: 18px;
+        }
+
+        .error-box {
+            background: #fef2f2;
+            border-left: 4px solid #ef4444;
+            color: #b91c1c;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .key-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .key-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 18px;
+            min-width: 0;
+        }
+
+        .key-card h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .key-card p {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+
+        .public {
+            border-top: 4px solid #2563eb;
+        }
+
+        .private {
+            border-top: 4px solid #059669;
+        }
+
+        .data-label {
+            font-size: 12px;
+            font-weight: bold;
+            color: #64748b;
+            margin: 13px 0 5px;
+        }
+
+        pre {
+            background: #f1f5f9;
+            padding: 12px;
+            border-radius: 7px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            font-size: 12px;
+            color: #334155;
+            max-height: 180px;
+            overflow-y: auto;
+        }
+
+        .block-card {
+            border: 1px solid #e2e8f0;
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .block-card h3 {
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .result-box {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            padding: 22px;
+            border-radius: 12px;
+        }
+
+        .result-box h3 {
+            color: #047857;
+            margin-bottom: 12px;
+        }
+
+        .success-text {
+            color: #047857;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .attack-card {
+            background: linear-gradient(135deg, #172554, #1d4ed8);
+            color: white;
+        }
+
+        .attack-card p {
+            color: #dbeafe;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .attack-card .btn {
+            background: white;
+            color: #1d4ed8;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        @media (max-width: 700px) {
+            .hero {
+                padding: 28px 22px;
+            }
+
+            .hero h1 {
+                font-size: 26px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .concept-grid,
+            .key-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                margin-top: 25px;
+            }
+
+            .navbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="brand">EduCrypto</div>
+
+        <div class="navbar-links">
+            <a href="/">RSA Encryption</a>
+            <a href="/attack">RSA Broadcast Attack</a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <section class="hero">
+            <span class="tag">CRYPTOGRAPHY LEARNING MODULE</span>
+
+            <h1>RSA Encryption & Decryption</h1>
+
+            <p>
+                Pelajari bagaimana algoritma RSA melindungi pesan
+                menggunakan pasangan kunci publik dan privat.
+                Coba enkripsi pesan sendiri dan lihat bagaimana
+                pesan tersebut dapat dikembalikan melalui dekripsi.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2 class="section-title">Mengenal RSA</h2>
+
+            <p class="description">
+                RSA merupakan algoritma kriptografi asimetris.
+                Artinya, RSA menggunakan dua kunci yang berbeda
+                untuk proses enkripsi dan dekripsi.
+            </p>
+
+            <div class="concept-grid">
+
+                <div class="concept">
+                    <h3>Public Key</h3>
+                    <p>
+                        Kunci publik digunakan untuk mengenkripsi
+                        pesan. Kunci ini boleh dibagikan kepada orang lain.
+                    </p>
+                </div>
+
+                <div class="concept">
+                    <h3>Private Key</h3>
+                    <p>
+                        Kunci privat digunakan untuk mendekripsi
+                        pesan dan harus dijaga kerahasiaannya.
+                    </p>
+                </div>
+
+                <div class="concept">
+                    <h3>Encryption</h3>
+                    <p>
+                        Proses mengubah pesan asli (plaintext)
+                        menjadi pesan terenkripsi (ciphertext).
+                    </p>
+                </div>
+
+                <div class="concept">
+                    <h3>Decryption</h3>
+                    <p>
+                        Proses mengembalikan ciphertext menjadi
+                        pesan asli menggunakan private key.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="info-box">
+                <strong>Gambaran sederhana:</strong>
+                Public key seperti gembok yang dapat digunakan
+                siapa saja untuk mengunci pesan. Namun, hanya
+                private key yang sesuai yang dapat membukanya.
+            </div>
+        </section>
+
+        <section class="card">
+            <h2 class="section-title">1. Masukkan pesan</h2>
+
+            <p class="description">
+                Masukkan teks yang ingin dienkripsi.
+                Sistem akan membuat pasangan kunci RSA secara otomatis.
+            </p>
+
+            <form method="POST">
+
+                <label class="field-label">Pesan asli (Plaintext)</label>
+
+                <textarea name="pesan" class="input-area" placeholder="Contoh: Halo, ini adalah pesan rahasia."
+                    required>{{ pesan }}</textarea>
+
+                <br><br>
+
+                <label class="field-label">Ukuran kunci RSA</label>
+
+                <select name="bits">
+                    {% for ukuran in ukuran %}
+                    <option value="{{ ukuran }}" {% if bits==ukuran %}selected{% endif %}>
+                        {{ ukuran }} bit
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <div class="info-box">
+                    <strong>Apa arti ukuran kunci?</strong>
+                    Ukuran kunci menunjukkan panjang modulus RSA
+                    dalam satuan bit. Semakin besar ukurannya,
+                    semakin besar angka yang digunakan dalam
+                    perhitungan kriptografi.
+                </div>
+
+                <button type="submit" class="btn">
+                    Enkripsi Pesan
+                </button>
+
+            </form>
+        </section>
+
+        {% if error %}
+        <div class="error-box">
+            <strong>Terjadi kesalahan:</strong>
+            {{ error }}
+        </div>
+        {% endif %}
+
+        {% if result %}
+
+        <section class="card">
+            <h2 class="section-title">2. Pasangan kunci RSA berhasil dibuat</h2>
+
+            <p class="description">
+                Sistem telah menghasilkan dua kunci yang saling
+                berhubungan secara matematis.
+            </p>
+
+            <div class="key-grid">
+
+                <div class="key-card public">
+                    <h3>Public Key</h3>
+
+                    <p>
+                        Digunakan untuk mengenkripsi pesan.
+                        Bagian ini boleh diketahui orang lain.
+                    </p>
+
+                    <div class="data-label">Public exponent (e)</div>
+                    <pre>{{ result.key.e }}</pre>
+
+                    <div class="data-label">Modulus (n)</div>
+                    <pre>{{ result.key.n }}</pre>
+                </div>
+
+                <div class="key-card private">
+                    <h3>Private Key</h3>
+
+                    <p>
+                        Digunakan untuk mendekripsi pesan.
+                        Dalam penggunaan nyata, kunci ini harus
+                        dijaga kerahasiaannya.
+                    </p>
+
+                    <div class="data-label">Private exponent (d)</div>
+                    <pre>{{ result.key.d }}</pre>
+
+                    <div class="data-label">Modulus (n)</div>
+                    <pre>{{ result.key.n }}</pre>
+                </div>
+
+            </div>
+
+            <div class="info-box">
+                <strong>Mengapa modulusnya sama?</strong>
+                Public key dan private key RSA menggunakan
+                modulus yang sama. Perbedaannya terletak pada
+                nilai eksponennya, yaitu e dan d.
+            </div>
+        </section>
+
+        <section class="card">
+            <h2 class="section-title">3. Hasil enkripsi</h2>
+
+            <p class="description">
+                Pesan asli telah diubah menjadi ciphertext
+                menggunakan public key. Jika pesan cukup panjang,
+                sistem akan membaginya menjadi beberapa blok.
+            </p>
+
+            <div class="info-box">
+                <strong>Jumlah blok:</strong>
+                {{ result.blocks|length }}
+
+                <br>
+
+                Setiap blok merupakan bagian dari pesan yang
+                diproses secara terpisah oleh algoritma RSA.
+            </div>
+
+            {% for block in result.blocks %}
+
+            <div class="block-card">
+                <h3>Blok {{ loop.index }}</h3>
+
+                <div class="data-label">
+                    Nilai pesan dalam bentuk angka (m)
+                </div>
+
+                <pre>{{ block.m }}</pre>
+
+                <div class="data-label">
+                    Ciphertext (c)
+                </div>
+
+                <pre>{{ block.c }}</pre>
+
+                <div class="info-box">
+                    Ciphertext merupakan hasil perhitungan
+                    enkripsi RSA. Nilai ini tidak lagi berbentuk
+                    teks biasa yang dapat langsung dibaca.
+                </div>
+            </div>
+
+            {% endfor %}
+
+            <div class="formula" style="margin-top: 20px;">
+                c = m<sup>e</sup> mod n
+            </div>
+
+            <p class="description" style="margin-top: 10px;">
+                Rumus tersebut menjelaskan bahwa pesan m
+                dipangkatkan dengan e, kemudian dihitung
+                menggunakan operasi modulo n.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2 class="section-title">4. Hasil dekripsi</h2>
+
+            <p class="description">
+                Setelah dienkripsi, sistem mencoba mengembalikan
+                ciphertext menjadi pesan asli menggunakan private key.
+            </p>
+
+            <div class="result-box">
+                <h3>✓ Proses dekripsi berhasil</h3>
+
+                <div class="data-label">Pesan hasil dekripsi</div>
+
+                <pre>{{ result.decrypted }}</pre>
+
+                {% if result.decrypted == pesan %}
+                <p class="success-text">
+                    ✓ Pesan hasil dekripsi sama dengan pesan asli.
+                </p>
+                {% else %}
+                <p style="color: #b91c1c; font-weight: bold;">
+                    Pesan hasil dekripsi tidak cocok.
+                </p>
+                {% endif %}
+            </div>
+
+            <div class="formula" style="margin-top: 20px;">
+                m = c<sup>d</sup> mod n
+            </div>
+
+            <p class="description" style="margin-top: 10px;">
+                Rumus ini menunjukkan proses pengembalian
+                ciphertext menjadi pesan asli menggunakan
+                private exponent d.
+            </p>
+        </section>
+
+        {% endif %}
+
+        <section class="card attack-card">
+            <h2>Pelajari kelemahan RSA</h2>
+
+            <p>
+                Apakah pesan RSA selalu aman?
+                Coba pelajari RSA Broadcast Attack dan lihat
+                bagaimana pesan dapat dipulihkan tanpa private key
+                dalam kondisi tertentu.
+            </p>
+
+            <a href="/attack" class="btn">
+                Coba RSA Broadcast Attack →
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        EduCrypto · Educational RSA Cryptography Project
+    </footer>
+
+</body>
+
+</html>
