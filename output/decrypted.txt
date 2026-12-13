@@ -1,0 +1,8 @@
+
+Halo, ini adalah pesan rahasia saya.
+
+Saya sedang mempelajari algoritma kriptografi RSA
+menggunakan bahasa pemrograman Python.
+
+Pesan ini akan dienkripsi dan kemudian didekripsi
+untuk membuktikan bahwa hasilnya sama dengan pesan asli.
